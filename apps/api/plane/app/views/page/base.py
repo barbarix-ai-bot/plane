@@ -30,6 +30,8 @@ from rest_framework import status
 from rest_framework.response import Response
 
 # Module imports
+from plane.api.middleware.api_authentication import APIKeyAuthentication
+from plane.authentication.session import BaseSessionAuthentication
 from plane.app.permissions import allow_permission, ROLE
 from plane.app.serializers import (
     PageSerializer,
@@ -77,6 +79,7 @@ def unarchive_archive_page_and_descendants(page_id, archived_at):
 class PageViewSet(BaseViewSet):
     serializer_class = PageSerializer
     model = Page
+    authentication_classes = [BaseSessionAuthentication, APIKeyAuthentication]
     permission_classes = [ProjectPagePermission]
     search_fields = ["name"]
 
