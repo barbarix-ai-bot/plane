@@ -1,0 +1,14 @@
+x-patched-backend-image: &patched-backend-image barbarix-plane-backend:v1.5.3-pages-api1
+
+services:
+  api:
+    image: *patched-backend-image
+
+  worker:
+    image: *patched-backend-image
+
+  beat-worker:
+    image: *patched-backend-image
+
+  migrator:
+    image: *patched-backend-image
